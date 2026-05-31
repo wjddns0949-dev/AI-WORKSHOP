@@ -1,0 +1,458 @@
+:root {
+  --ink: #f4f4f0;
+  --paper: #d9ded2;
+  --muted: rgba(244, 244, 240, 0.7);
+  --dim: rgba(244, 244, 240, 0.48);
+  --line: rgba(244, 244, 240, 0.22);
+  --dark: #040504;
+  --gold: #e4d7a8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: #000;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  width: min(390px, 100vw);
+  height: min(844px, 100vh);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 68% 22%, rgba(223, 238, 214, 0.92), transparent 0 26%),
+    radial-gradient(circle at 42% 40%, rgba(188, 207, 196, 0.78), transparent 0 34%),
+    linear-gradient(160deg, #c4d2c0 0%, #98a99d 36%, #1e2528 68%, #030403 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 28px 90px rgba(0, 0, 0, 0.55);
+}
+
+.app-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0 42%, rgba(0, 0, 0, 0.78) 73%, #000 100%),
+    radial-gradient(circle at 18% 52%, rgba(0, 0, 0, 0.46), transparent 0 24%),
+    radial-gradient(circle at 84% 62%, rgba(255, 255, 255, 0.1), transparent 0 18%);
+  backdrop-filter: blur(1px);
+}
+
+.status-bar {
+  position: absolute;
+  top: 20px;
+  left: 32px;
+  right: 28px;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.status-icons {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.archive-view {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 88px 30px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.profile-mark {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 34%, #f4f0e4 0 8%, transparent 9%),
+    linear-gradient(140deg, #34302b, #9d8c76 46%, #ece2cb);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.24);
+}
+
+.greeting {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 520;
+}
+
+.icon-button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.58);
+  cursor: pointer;
+  backdrop-filter: blur(18px);
+}
+
+.icon-button::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0, 0, 0, 0.82);
+  border-radius: 50%;
+}
+
+.icon-button span {
+  position: absolute;
+  top: 29px;
+  left: 28px;
+  width: 11px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.82);
+  transform: rotate(45deg);
+}
+
+.map-stage {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: 214px;
+  height: 330px;
+  opacity: 0.42;
+  filter: blur(0.2px);
+}
+
+.map-grid {
+  position: absolute;
+  inset: 14px 0 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 72%, transparent);
+}
+
+.quiet-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.district {
+  fill: rgba(255, 255, 255, 0.08);
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1.1;
+}
+
+.district-b {
+  fill: rgba(0, 0, 0, 0.14);
+  stroke-dasharray: 5 7;
+}
+
+.route,
+.field-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1.5;
+}
+
+.route.thin,
+.field-ring {
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.sound-pins {
+  position: absolute;
+  inset: 0;
+}
+
+.pin {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.pin::before,
+.pin::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.pin::before {
+  inset: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.pin::after {
+  inset: 14px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.pin.is-active::before {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.pin.is-active::after {
+  background: #111;
+}
+
+.detail-panel {
+  position: absolute;
+  left: 30px;
+  right: 20px;
+  bottom: 22px;
+  z-index: 5;
+  color: var(--ink);
+}
+
+.kicker {
+  margin: 0 0 26px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.daily-row {
+  display: grid;
+  grid-template-columns: 1fr 78px;
+  gap: 18px;
+  align-items: end;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 420;
+}
+
+h2 {
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-size: 20px;
+  line-height: 1.18;
+  font-weight: 520;
+}
+
+.entry-meta p:last-child {
+  max-width: 230px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  line-height: 1.18;
+}
+
+.play-button {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  margin-bottom: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.play-icon {
+  position: absolute;
+  top: 25px;
+  left: 29px;
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 13px solid #fff;
+}
+
+.is-playing .play-icon {
+  top: 24px;
+  left: 27px;
+  width: 16px;
+  height: 22px;
+  border: 0;
+  border-left: 5px solid #fff;
+  border-right: 5px solid #fff;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 34px 0 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.data-grid div {
+  min-width: 0;
+}
+
+dt {
+  margin-bottom: 6px;
+  color: var(--dim);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+dd {
+  margin: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.for-you {
+  margin-bottom: 28px;
+}
+
+.section-rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.section-rule b {
+  font-weight: 700;
+}
+
+h3 {
+  margin-bottom: 8px;
+  font-size: 22px;
+  line-height: 1.12;
+  font-weight: 450;
+}
+
+.for-you p {
+  max-width: 300px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.scene-card {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 94px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.scene-frame {
+  position: relative;
+  height: 74px;
+  overflow: hidden;
+  background: #222;
+}
+
+.scene-image {
+  position: absolute;
+  inset: 0;
+  transition: background 300ms ease, filter 300ms ease;
+}
+
+.scene-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.38));
+}
+
+#waveCanvas {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 5px;
+  width: calc(100% - 16px);
+  height: 26px;
+  opacity: 0.8;
+}
+
+.scene-card span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.scene-card small {
+  display: block;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+
+@media (min-width: 520px) {
+  .app-shell {
+    height: 844px;
+  }
+}
+
+@media (max-width: 390px) {
+  .app-shell {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .archive-view {
+    padding-inline: 24px;
+  }
+
+  .detail-panel {
+    left: 24px;
+    right: 16px;
+  }
+}

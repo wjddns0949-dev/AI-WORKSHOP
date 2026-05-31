@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="일상 속 사운드와 장면을 조용히 컬렉션하는 개인 아카이브 앱">
+    <title>Saeholligi Sound Archive</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell" aria-label="일상 사운드 아카이브">
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <span class="status-icons">⌁ ︶ ▰</span>
+      </div>
+
+      <section class="archive-view">
+        <header class="topbar">
+          <div>
+            <div class="profile-mark" aria-hidden="true"></div>
+            <p class="greeting">Good morning,<br>Archive</p>
+          </div>
+          <button class="icon-button" type="button" aria-label="검색">
+            <span></span>
+          </button>
+        </header>
+
+        <section class="map-stage" aria-label="수집한 사운드 지도">
+          <div class="map-grid" aria-hidden="true"></div>
+          <svg class="quiet-map" viewBox="0 0 760 540" role="img" aria-label="절제된 흑백 일러스트 지도">
+            <path class="district district-a" d="M78 114 L202 68 L310 116 L420 78 L550 126 L670 92 L696 228 L624 318 L656 452 L524 496 L412 426 L276 478 L176 392 L90 426 L48 292 Z"></path>
+            <path class="district district-b" d="M154 208 L286 156 L394 198 L520 168 L602 240 L552 342 L438 320 L326 380 L210 326 Z"></path>
+            <path class="route" d="M116 348 C204 272 260 294 334 232 C410 168 500 204 584 156"></path>
+            <path class="route thin" d="M188 418 C288 354 372 404 496 330 C574 284 612 224 662 196"></path>
+            <circle class="field-ring" cx="253" cy="206" r="96"></circle>
+            <circle class="field-ring large" cx="502" cy="332" r="122"></circle>
+          </svg>
+          <div class="sound-pins" id="soundPins"></div>
+        </section>
+      </section>
+
+      <aside class="detail-panel" aria-live="polite">
+        <div class="entry-meta">
+          <p class="kicker">DAILY</p>
+          <div class="daily-row">
+            <div>
+              <h1>Monday</h1>
+              <h2 id="entryTitle">유리컵 옆의 낮은 빗소리</h2>
+              <p id="entryMood">창문이 조금 열려 있고, 책상 위의 물컵이 흐린 빛을 오래 붙잡고 있었다.</p>
+            </div>
+            <button class="play-button" id="playButton" type="button" aria-label="사운드 재생 또는 정지">
+              <span class="play-icon"></span>
+            </button>
+          </div>
+        </div>
+
+        <dl class="data-grid">
+          <div>
+            <dt>DATE</dt>
+            <dd id="entryDate">2026.05.18</dd>
+          </div>
+          <div>
+            <dt>TIME</dt>
+            <dd id="entryTime">17:42</dd>
+          </div>
+          <div>
+            <dt>TEMP</dt>
+            <dd id="entryTemp">19°C</dd>
+          </div>
+          <div>
+            <dt>PLACE</dt>
+            <dd id="entryPlace">Window desk</dd>
+          </div>
+        </dl>
+
+        <div class="for-you">
+          <div class="section-rule">
+            <span>FOR YOU</span>
+            <span><b id="collectionCount">06</b> traces</span>
+          </div>
+          <h3>Breathwork for Memories</h3>
+          <p>오늘 모은 소리를 따라 장면의 잔상을 천천히 다시 봅니다.</p>
+        </div>
+
+        <div class="scene-card">
+          <div class="scene-frame">
+            <div class="scene-image" id="sceneImage"></div>
+            <canvas id="waveCanvas" width="520" height="90" aria-label="사운드 파형"></canvas>
+          </div>
+          <div>
+            <span id="playState">Listen</span>
+            <small><span id="entryType">Sound 01</span> · <span id="entryDuration">00:42</span></small>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
